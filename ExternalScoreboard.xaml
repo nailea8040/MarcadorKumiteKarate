@@ -1,0 +1,199 @@
+<Window x:Class="KarateScoreboard.ExternalScoreboard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="External Scoreboard" 
+        Height="768" Width="1366"
+        Background="Black"
+        WindowState="Normal"
+        WindowStyle="None"
+        KeyDown="Window_KeyDown"
+        Loaded="Window_Loaded">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ==================== LADO AKA (ROJO) ==================== -->
+        <Grid Grid.Column="0" Background="#cc0000">
+            <!-- Nombre AKA -->
+            <TextBlock Text="AKA" FontSize="80" FontWeight="Black" 
+                       Foreground="White" 
+                       HorizontalAlignment="Left" 
+                       VerticalAlignment="Top" 
+                       Margin="80,50,0,0"/>
+
+            <!-- Senshu AKA -->
+            <TextBlock x:Name="SenshuAkaLabel" Text="SENSHU" 
+                       FontSize="50" FontWeight="Black" 
+                       Foreground="#ffeb3b"
+                       HorizontalAlignment="Left" 
+                       VerticalAlignment="Top" 
+                       Margin="80,150,0,0"
+                       Visibility="Collapsed"/>
+
+            <!-- Puntuación AKA -->
+            <Viewbox Width="400" Height="500" 
+                     HorizontalAlignment="Left" 
+                     VerticalAlignment="Center"
+                     Margin="50,-80,0,0">
+                <TextBlock x:Name="ScoreAkaExtLabel" Text="0" 
+                           FontWeight="Black" Foreground="White"/>
+            </Viewbox>
+
+            <!-- Penalizaciones AKA -->
+            <StackPanel HorizontalAlignment="Left" 
+                        VerticalAlignment="Bottom" 
+                        Margin="80,0,0,80">
+                
+                <TextBlock Text="PENALTY" 
+                           FontSize="32" 
+                           FontWeight="Bold" 
+                           Foreground="White" 
+                           Margin="0,0,0,10"/>
+                
+                <!-- Etiquetas de penalizaciones -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="1C" Width="85" TextAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="2C" Width="85" TextAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="3C" Width="85" TextAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="HC" Width="85" TextAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="H" Width="85" TextAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                </StackPanel>
+                
+                <StackPanel x:Name="PenaltiesAkaExt" Orientation="Horizontal"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ==================== LADO AO (AZUL) ==================== -->
+        <Grid Grid.Column="1" Background="#0052cc">
+            <!-- Nombre AO -->
+            <TextBlock Text="AO" FontSize="80" FontWeight="Black" 
+                       Foreground="White" 
+                       HorizontalAlignment="Right" 
+                       VerticalAlignment="Top" 
+                       Margin="0,50,80,0"/>
+
+            <!-- Senshu AO -->
+            <TextBlock x:Name="SenshuAoLabel" Text="SENSHU" 
+                       FontSize="50" FontWeight="Black" 
+                       Foreground="#ffeb3b"
+                       HorizontalAlignment="Right" 
+                       VerticalAlignment="Top" 
+                       Margin="0,150,80,0"
+                       Visibility="Collapsed"/>
+
+            <!-- Puntuación AO -->
+            <Viewbox Width="400" Height="500" 
+                     HorizontalAlignment="Right" 
+                     VerticalAlignment="Center"
+                     Margin="0,-80,50,0">
+                <TextBlock x:Name="ScoreAoExtLabel" Text="0" 
+                           FontWeight="Black" Foreground="White"/>
+            </Viewbox>
+
+            <!-- Penalizaciones AO -->
+            <StackPanel HorizontalAlignment="Right" 
+                        VerticalAlignment="Bottom" 
+                        Margin="0,0,80,80">
+                
+                <TextBlock Text="PENALTY" 
+                           FontSize="32" 
+                           FontWeight="Bold" 
+                           Foreground="White" 
+                           TextAlignment="Right"
+                           Margin="0,0,0,10"/>
+                
+                <!-- Etiquetas de penalizaciones -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10" HorizontalAlignment="Right">
+                    <TextBlock Text="1C" Width="85" TextAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="2C" Width="85" TextAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="3C" Width="85" TextAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="HC" Width="85" TextAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="H" Width="85" TextAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                </StackPanel>
+                
+                <StackPanel x:Name="PenaltiesAoExt" 
+                            Orientation="Horizontal" 
+                            HorizontalAlignment="Right"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ==================== PANEL CENTRAL (adaptativo a cualquier pantalla) ==================== -->
+        <Viewbox Grid.ColumnSpan="2" 
+                 Stretch="Uniform"
+                 VerticalAlignment="Stretch"
+                 HorizontalAlignment="Center"
+                 Margin="0,30,0,30">
+            <Grid Width="1200" Height="1600">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="80"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="80"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- ========== FILA 1: TATAMI (primero) ========== -->
+                <Border Grid.Row="0"
+                        Background="#1a1a1a" 
+                        BorderBrush="#ff9800" 
+                        BorderThickness="4"
+                        CornerRadius="15"
+                        Width="200"
+                        Height="140"
+                        Padding="15,10"
+                        HorizontalAlignment="Center">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#ff9800" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+                    </Border.Effect>
+                    
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="TATAMI" 
+                                   FontSize="24" 
+                                   FontWeight="Bold" 
+                                   Foreground="#ff9800" 
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,10"/>
+                        
+                        <TextBlock x:Name="TatamiExtLabel" 
+                                   Text="1" 
+                                   FontSize="60" 
+                                   FontWeight="Black" 
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- ========== FILA 2: LOGO (EL DOBLE de grande) ========== -->
+                <Image Grid.Row="2"
+                       x:Name="LogoTop"
+                       Width="500" 
+                       Height="500"
+                       Stretch="Uniform"
+                       HorizontalAlignment="Center"/>
+
+                <!-- ========== FILA 3: TIMER (EL DOBLE de grande) ========== -->
+                <Border Grid.Row="4"
+                        Background="#1a1a1a" 
+                        BorderBrush="#ff9800" 
+                        BorderThickness="12"
+                        CornerRadius="50"
+                        Padding="80,50"
+                        HorizontalAlignment="Center">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#ff9800" BlurRadius="80" ShadowDepth="0" Opacity="0.9"/>
+                    </Border.Effect>
+                    
+                    <TextBlock x:Name="TimerExtLabel" 
+                               Text="1:30" 
+                               FontSize="280" 
+                               FontWeight="Black" 
+                               Foreground="White"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                </Border>
+            </Grid>
+        </Viewbox>
+    </Grid>
+</Window>
